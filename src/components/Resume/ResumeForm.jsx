@@ -478,12 +478,12 @@ const ResumeForm = ({ onDataChange, initialData }) => {
                               render={({ field }) => (
                                 <Checkbox
                                   id={`current-${index}`}
-                                  checked={field.value}
-                                  onChange={(e) => field.onChange(e.target.checked)}
+                                  checked={field.value || false}
+                                  onCheckedChange={field.onChange}
                                 />
                               )}
                             />
-                            <Label htmlFor={`current-${index}`}>I currently work here</Label>
+                            <Label htmlFor={`current-${index}`} className="cursor-pointer">I currently work here</Label>
                           </div>
 
                           <div className="space-y-2">
@@ -615,12 +615,12 @@ const ResumeForm = ({ onDataChange, initialData }) => {
                               render={({ field }) => (
                                 <Checkbox
                                   id={`edu-current-${index}`}
-                                  checked={field.value}
-                                  onChange={(e) => field.onChange(e.target.checked)}
+                                  checked={field.value || false}
+                                  onCheckedChange={field.onChange}
                                 />
                               )}
                             />
-                            <Label htmlFor={`edu-current-${index}`}>Currently studying here</Label>
+                            <Label htmlFor={`edu-current-${index}`} className="cursor-pointer">Currently studying here</Label>
                           </div>
 
                           <div className="space-y-2">

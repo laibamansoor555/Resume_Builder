@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useMemo } from 'react'
 import { PDFViewer } from '@react-pdf/renderer'
 import ResumePDF from './ResumePDF'
 import { Button } from '@/components/ui/button'
@@ -7,24 +7,12 @@ import { Maximize2, Minimize2, RefreshCw } from 'lucide-react'
 const ResumePreview = ({ data }) => {
   const [key, setKey] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
 
-  // Force re-render when data changes significantly
-  useEffect(() => {
-    setIsLoading(true)
-    const timer = setTimeout(() => {
-      setKey((prev) => prev + 1)
-      setIsLoading(false)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [data])
+  // Memoize the PDF document to prevent unnecessary re-renders
+  const pdfDocument = useMemo(() => <ResumePDF data={data} />, [data])
 
   const handleRefresh = () => {
-    setIsLoading(true)
-    setTimeout(() => {
-      setKey((prev) => prev + 1)
-      setIsLoading(false)
-    }, 100)
+    setKey((prev) => prev + 1)
   }
 
   const toggleFullscreen = () => {
@@ -47,7 +35,7 @@ const ResumePreview = ({ data }) => {
             onClick={handleRefresh}
             title="Refresh Preview"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"
@@ -67,24 +55,15 @@ const ResumePreview = ({ data }) => {
       {/* PDF Viewer */}
       <div className="flex-1 p-4 overflow-hidden">
         <div className="h-full bg-white rounded-lg shadow-lg overflow-hidden">
-          {isLoading ? (
-            <div className="flex items-center justify-center h-full">
-              <div className="text-center">
-                <RefreshCw className="h-8 w-8 animate-spin mx-auto text-primary" />
-                <p className="mt-2 text-muted-foreground">Generating preview...</p>
-              </div>
-            </div>
-          ) : (
-            <PDFViewer
-              key={key}
-              width="100%"
-              height="100%"
-              showToolbar={true}
-              className="rounded-lg"
-            >
-              <ResumePDF data={data} />
-            </PDFViewer>
-          )}
+          <PDFViewer
+            key={key}
+            width="100%"
+            height="100%"
+            showToolbar={true}
+            className="rounded-lg"
+          >
+            {pdfDocument}
+          </PDFViewer>
         </div>
       </div>
 
