@@ -1,8 +1,8 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, Suspense } from 'react'
 import { PDFViewer } from '@react-pdf/renderer'
 import ResumePDF from './ResumePDF'
 import { Button } from '@/components/ui/button'
-import { Maximize2, Minimize2, RefreshCw } from 'lucide-react'
+import { Maximize2, Minimize2, RefreshCw, Loader2 } from 'lucide-react'
 
 const ResumePreview = ({ data }) => {
   const [key, setKey] = useState(0)
@@ -53,17 +53,28 @@ const ResumePreview = ({ data }) => {
       </div>
 
       {/* PDF Viewer */}
-      <div className="flex-1 p-4 overflow-hidden">
-        <div className="h-full bg-white rounded-lg shadow-lg overflow-hidden">
-          <PDFViewer
-            key={key}
-            width="100%"
-            height="100%"
-            showToolbar={true}
-            className="rounded-lg"
+      <div className="flex-1 p-4 min-h-0">
+        <div className="h-full w-full bg-white rounded-lg shadow-lg overflow-hidden">
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center h-full">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <span className="ml-2 text-muted-foreground">Loading PDF...</span>
+              </div>
+            }
           >
-            {pdfDocument}
-          </PDFViewer>
+            <PDFViewer
+              key={key}
+              style={{
+                width: '100%',
+                height: '100%',
+                border: 'none',
+              }}
+              showToolbar={true}
+            >
+              {pdfDocument}
+            </PDFViewer>
+          </Suspense>
         </div>
       </div>
 

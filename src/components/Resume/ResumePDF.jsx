@@ -5,35 +5,16 @@ import {
   View,
   Text,
   StyleSheet,
-  Font,
   Link,
 } from '@react-pdf/renderer'
 
-// Register fonts for a professional look
-Font.register({
-  family: 'Open Sans',
-  fonts: [
-    {
-      src: 'https://cdn.jsdelivr.net/npm/open-sans-all@0.1.3/fonts/open-sans-regular.ttf',
-      fontWeight: 'normal',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/npm/open-sans-all@0.1.3/fonts/open-sans-600.ttf',
-      fontWeight: 'semibold',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/npm/open-sans-all@0.1.3/fonts/open-sans-700.ttf',
-      fontWeight: 'bold',
-    },
-  ],
-})
-
+// Using built-in Helvetica font for reliability (no network loading required)
 // A4 size: 595.28 x 841.89 points
 const styles = StyleSheet.create({
   page: {
     flexDirection: 'column',
     backgroundColor: '#FFFFFF',
-    fontFamily: 'Open Sans',
+    fontFamily: 'Helvetica',
     fontSize: 10,
     paddingTop: 30,
     paddingBottom: 40,
@@ -49,7 +30,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontFamily: 'Helvetica-Bold',
     color: '#1e40af',
     marginBottom: 5,
     textTransform: 'uppercase',
@@ -59,7 +40,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#4b5563',
     marginBottom: 10,
-    fontWeight: 'semibold',
+    fontFamily: 'Helvetica-Bold',
   },
   contactRow: {
     flexDirection: 'row',
@@ -85,7 +66,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 12,
-    fontWeight: 'bold',
+    fontFamily: 'Helvetica-Bold',
     color: '#1e40af',
     marginBottom: 8,
     textTransform: 'uppercase',
@@ -113,20 +94,20 @@ const styles = StyleSheet.create({
   },
   entryTitle: {
     fontSize: 11,
-    fontWeight: 'bold',
+    fontFamily: 'Helvetica-Bold',
     color: '#1f2937',
     flex: 1,
   },
   entrySubtitle: {
     fontSize: 10,
     color: '#2563eb',
-    fontWeight: 'semibold',
+    fontFamily: 'Helvetica-Bold',
     marginBottom: 2,
   },
   entryDate: {
     fontSize: 9,
     color: '#6b7280',
-    fontWeight: 'semibold',
+    fontFamily: 'Helvetica-Bold',
   },
   entryLocation: {
     fontSize: 9,
@@ -166,7 +147,7 @@ const styles = StyleSheet.create({
   },
   skillCategoryTitle: {
     fontSize: 10,
-    fontWeight: 'semibold',
+    fontFamily: 'Helvetica-Bold',
     color: '#1f2937',
     marginBottom: 4,
   },
@@ -186,7 +167,7 @@ const styles = StyleSheet.create({
   // Projects Section
   projectTitle: {
     fontSize: 11,
-    fontWeight: 'bold',
+    fontFamily: 'Helvetica-Bold',
     color: '#1f2937',
   },
   projectTech: {

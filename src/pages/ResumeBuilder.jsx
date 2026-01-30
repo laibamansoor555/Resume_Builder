@@ -93,16 +93,16 @@ const ResumeBuilder = () => {
   }, [])
 
   return (
-    <div className="h-screen flex flex-col bg-background">
+    <div className="h-screen w-screen flex flex-col bg-background overflow-hidden">
       {/* Main Content - Side by Side Layout */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex min-h-0">
         {/* Left Panel - Form */}
-        <div className="w-1/2 border-r overflow-hidden">
+        <div className="w-1/2 border-r overflow-hidden flex flex-col">
           <ResumeForm onDataChange={handleDataChange} initialData={sampleData} />
         </div>
 
         {/* Right Panel - Preview */}
-        <div className="w-1/2 overflow-hidden">
+        <div className="w-1/2 overflow-hidden flex flex-col">
           <ResumePreview data={resumeData} />
         </div>
       </div>
