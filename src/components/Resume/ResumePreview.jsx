@@ -1,15 +1,19 @@
 import React, { useState, useMemo, Suspense } from 'react'
 import { PDFViewer } from '@react-pdf/renderer'
 import ResumePDF from './ResumePDF'
-import { Button } from '@/components/ui/button'
+// Import badal dain agar path ka masla hai
+import { Button } from '../ui/button' 
 import { Maximize2, Minimize2, RefreshCw, Loader2 } from 'lucide-react'
 
-const ResumePreview = ({ data }) => {
+// 1. Yahan 'template' ko as a prop receive karein
+const ResumePreview = ({ data, template }) => { 
   const [key, setKey] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
-  // Memoize the PDF document to prevent unnecessary re-renders
-  const pdfDocument = useMemo(() => <ResumePDF data={data} />, [data])
+  // 2. Memoize mein 'template' add karein taake template change hote hi PDF update ho
+  const pdfDocument = useMemo(() => (
+    <ResumePDF data={data} template={template} />
+  ), [data, template])
 
   const handleRefresh = () => {
     setKey((prev) => prev + 1)
@@ -25,9 +29,15 @@ const ResumePreview = ({ data }) => {
         isFullscreen ? 'fixed inset-0 z-50' : ''
       }`}
     >
-      {/* Preview Header */}
-      <div className="flex items-center justify-between p-3 bg-white border-b">
-        <h3 className="font-semibold text-gray-700">Live Preview</h3>
+      {/* Header */}
+      <div className="flex items-center justify-between p-3 bg-white border-b shadow-sm">
+        <div className="flex items-center gap-3">
+           <h3 className="font-semibold text-gray-700">Live Preview</h3>
+           {/* Visual indicator for current template */}
+           <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full uppercase font-bold">
+             {template || 'Modern'}
+           </span>
+        </div>
         <div className="flex gap-2">
           <Button
             variant="ghost"
@@ -54,17 +64,17 @@ const ResumePreview = ({ data }) => {
 
       {/* PDF Viewer */}
       <div className="flex-1 p-4 min-h-0">
-        <div className="h-full w-full bg-white rounded-lg shadow-lg overflow-hidden">
+        <div className="h-full w-full bg-white rounded-lg shadow-lg overflow-hidden border">
           <Suspense
             fallback={
               <div className="flex items-center justify-center h-full">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                <span className="ml-2 text-muted-foreground">Loading PDF...</span>
+                <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+                <span className="ml-2 text-gray-500">Generating PDF...</span>
               </div>
             }
           >
             <PDFViewer
-              key={key}
+              key={`${key}-${template}`} // Template change par bhi viewer refresh hoga
               style={{
                 width: '100%',
                 height: '100%',
@@ -78,10 +88,10 @@ const ResumePreview = ({ data }) => {
         </div>
       </div>
 
-      {/* Preview Footer */}
+      {/* Footer */}
       <div className="p-2 bg-white border-t text-center">
-        <p className="text-xs text-muted-foreground">
-          A4 Format • Real-time updates as you type
+        <p className="text-xs text-gray-400 italic">
+          Tip: You can change themes in the editor side
         </p>
       </div>
     </div>

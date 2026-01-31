@@ -8,9 +8,7 @@ import {
   Link,
 } from '@react-pdf/renderer'
 
-// Using built-in Helvetica font for reliability (no network loading required)
-// A4 size: 595.28 x 841.89 points
-const styles = StyleSheet.create({
+const createStyles = (template) => StyleSheet.create({
   page: {
     flexDirection: 'column',
     backgroundColor: '#FFFFFF',
@@ -21,23 +19,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     color: '#333333',
   },
-  // Header Section
+  // Dynamic Header
   header: {
     marginBottom: 20,
-    borderBottomWidth: 2,
-    borderBottomColor: '#2563eb',
+    borderBottomWidth: template === 'minimal' ? 1 : 2,
+    borderBottomColor: template === 'modern' ? '#2563eb' : template === 'minimal' ? '#10b981' : '#333333',
     paddingBottom: 15,
+    textAlign: template === 'classic' ? 'center' : 'left',
   },
   name: {
-    fontSize: 24,
+    fontSize: 26,
     fontFamily: 'Helvetica-Bold',
-    color: '#1e40af',
+    color: template === 'modern' ? '#1e40af' : template === 'minimal' ? '#065f46' : '#000000',
     marginBottom: 5,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
   title: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#4b5563',
     marginBottom: 10,
     fontFamily: 'Helvetica-Bold',
@@ -46,28 +45,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 15,
-  },
-  contactItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    fontSize: 9,
-    color: '#4b5563',
-  },
-  contactText: {
-    color: '#4b5563',
+    justifyContent: template === 'classic' ? 'center' : 'flex-start',
   },
   contactLink: {
-    color: '#2563eb',
+    color: template === 'modern' ? '#2563eb' : template === 'minimal' ? '#059669' : '#333333',
     textDecoration: 'none',
+    fontSize: 9,
   },
-  // Section Styles
-  section: {
-    marginBottom: 15,
-  },
+  // Section Titles
   sectionTitle: {
     fontSize: 12,
     fontFamily: 'Helvetica-Bold',
-    color: '#1e40af',
+    color: template === 'modern' ? '#1e40af' : template === 'minimal' ? '#065f46' : '#000000',
     marginBottom: 8,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -75,153 +64,51 @@ const styles = StyleSheet.create({
     borderBottomColor: '#e5e7eb',
     paddingBottom: 4,
   },
-  // Summary
-  summary: {
-    fontSize: 10,
-    lineHeight: 1.5,
-    color: '#4b5563',
-    textAlign: 'justify',
-  },
-  // Experience & Education
-  entryContainer: {
-    marginBottom: 12,
-  },
-  entryHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 3,
-  },
-  entryTitle: {
-    fontSize: 11,
-    fontFamily: 'Helvetica-Bold',
-    color: '#1f2937',
-    flex: 1,
-  },
   entrySubtitle: {
     fontSize: 10,
-    color: '#2563eb',
+    color: template === 'modern' ? '#2563eb' : template === 'minimal' ? '#10b981' : '#4b5563',
     fontFamily: 'Helvetica-Bold',
     marginBottom: 2,
   },
-  entryDate: {
-    fontSize: 9,
-    color: '#6b7280',
-    fontFamily: 'Helvetica-Bold',
-  },
-  entryLocation: {
-    fontSize: 9,
-    color: '#6b7280',
-    fontStyle: 'italic',
-    marginBottom: 4,
-  },
-  entryDescription: {
-    fontSize: 9,
-    lineHeight: 1.5,
-    color: '#4b5563',
-  },
-  bulletPoint: {
-    flexDirection: 'row',
-    marginBottom: 3,
-    paddingLeft: 5,
-  },
-  bullet: {
-    width: 10,
-    fontSize: 9,
-    color: '#2563eb',
-  },
-  bulletText: {
-    flex: 1,
-    fontSize: 9,
-    lineHeight: 1.4,
-    color: '#4b5563',
-  },
-  // Skills Section
-  skillsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-  },
-  skillCategory: {
-    marginBottom: 8,
-  },
-  skillCategoryTitle: {
-    fontSize: 10,
-    fontFamily: 'Helvetica-Bold',
-    color: '#1f2937',
-    marginBottom: 4,
-  },
-  skillsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-  },
   skillTag: {
-    backgroundColor: '#eff6ff',
+    backgroundColor: template === 'modern' ? '#eff6ff' : template === 'minimal' ? '#ecfdf5' : '#f3f4f6',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 3,
     fontSize: 9,
-    color: '#1e40af',
+    color: template === 'modern' ? '#1e40af' : template === 'minimal' ? '#065f46' : '#333333',
+    marginRight: 5,
+    marginBottom: 5,
   },
-  // Projects Section
-  projectTitle: {
-    fontSize: 11,
-    fontFamily: 'Helvetica-Bold',
-    color: '#1f2937',
-  },
-  projectTech: {
-    fontSize: 9,
-    color: '#6b7280',
-    fontStyle: 'italic',
-    marginBottom: 4,
-  },
-  projectLink: {
-    fontSize: 9,
-    color: '#2563eb',
-    marginBottom: 4,
-  },
-  // Two Column Layout for Skills
-  twoColumnContainer: {
-    flexDirection: 'row',
-    gap: 20,
-  },
-  column: {
-    flex: 1,
-  },
-  // Footer
-  footer: {
-    position: 'absolute',
-    bottom: 20,
-    left: 40,
-    right: 40,
-    textAlign: 'center',
-    fontSize: 8,
-    color: '#9ca3af',
-    borderTopWidth: 1,
-    borderTopColor: '#e5e7eb',
-    paddingTop: 10,
-  },
-})
+  // Standard Styles
+  section: { marginBottom: 15 },
+  entryContainer: { marginBottom: 12 },
+  entryHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 3 },
+  entryTitle: { fontSize: 11, fontFamily: 'Helvetica-Bold', color: '#1f2937', flex: 1 },
+  entryDate: { fontSize: 9, color: '#6b7280', fontFamily: 'Helvetica-Bold' },
+  bulletPoint: { flexDirection: 'row', marginBottom: 3, paddingLeft: 5 },
+  bullet: { width: 10, fontSize: 9, color: template === 'modern' ? '#2563eb' : '#666' },
+  bulletText: { flex: 1, fontSize: 9, lineHeight: 1.4, color: '#4b5563' },
+});
 
-// Helper component for bullet points
-const BulletItem = ({ children }) => (
-  <View style={styles.bulletPoint}>
-    <Text style={styles.bullet}>•</Text>
-    <Text style={styles.bulletText}>{children}</Text>
-  </View>
-)
+const BulletItem = ({ children, template }) => {
+  const styles = createStyles(template);
+  return (
+    <View style={styles.bulletPoint}>
+      <Text style={styles.bullet}>•</Text>
+      <Text style={styles.bulletText}>{children}</Text>
+    </View>
+  );
+};
 
-// Helper to parse bullet points from description
 const parseDescription = (description) => {
-  if (!description) return []
-  return description
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
-}
+  if (!description) return [];
+  return description.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+};
 
-const ResumePDF = ({ data }) => {
+// 1. Receive 'template' as prop
+const ResumePDF = ({ data, template = 'modern' }) => {
+  const styles = createStyles(template);
   const {
     personalInfo = {},
     summary = '',
@@ -230,206 +117,71 @@ const ResumePDF = ({ data }) => {
     skills = [],
     projects = [],
     certifications = [],
-  } = data || {}
+  } = data || {};
 
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        {/* Header / Personal Info */}
         <View style={styles.header}>
           <Text style={styles.name}>
             {personalInfo.firstName || 'Your'} {personalInfo.lastName || 'Name'}
           </Text>
-          {personalInfo.title && (
-            <Text style={styles.title}>{personalInfo.title}</Text>
-          )}
+          {personalInfo.title && <Text style={styles.title}>{personalInfo.title}</Text>}
           <View style={styles.contactRow}>
-            {personalInfo.email && (
-              <View style={styles.contactItem}>
-                <Link src={`mailto:${personalInfo.email}`} style={styles.contactLink}>
-                  {personalInfo.email}
-                </Link>
-              </View>
-            )}
-            {personalInfo.phone && (
-              <View style={styles.contactItem}>
-                <Text style={styles.contactText}>{personalInfo.phone}</Text>
-              </View>
-            )}
-            {personalInfo.location && (
-              <View style={styles.contactItem}>
-                <Text style={styles.contactText}>{personalInfo.location}</Text>
-              </View>
-            )}
-            {personalInfo.linkedin && (
-              <View style={styles.contactItem}>
-                <Link src={personalInfo.linkedin} style={styles.contactLink}>
-                  LinkedIn
-                </Link>
-              </View>
-            )}
-            {personalInfo.github && (
-              <View style={styles.contactItem}>
-                <Link src={personalInfo.github} style={styles.contactLink}>
-                  GitHub
-                </Link>
-              </View>
-            )}
-            {personalInfo.portfolio && (
-              <View style={styles.contactItem}>
-                <Link src={personalInfo.portfolio} style={styles.contactLink}>
-                  Portfolio
-                </Link>
-              </View>
-            )}
+            {personalInfo.email && <Link src={`mailto:${personalInfo.email}`} style={styles.contactLink}>{personalInfo.email}</Link>}
+            {personalInfo.phone && <Text style={{fontSize: 9}}>{personalInfo.phone}</Text>}
+            {personalInfo.location && <Text style={{fontSize: 9}}>{personalInfo.location}</Text>}
           </View>
         </View>
 
-        {/* Professional Summary */}
         {summary && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Professional Summary</Text>
-            <Text style={styles.summary}>{summary}</Text>
+            <Text style={styles.sectionTitle}>Summary</Text>
+            <Text style={{fontSize: 10, lineHeight: 1.5, color: '#4b5563'}}>{summary}</Text>
           </View>
         )}
 
-        {/* Experience */}
         {experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Professional Experience</Text>
-            {experience.map((exp, index) => (
-              <View key={index} style={styles.entryContainer}>
+            <Text style={styles.sectionTitle}>Experience</Text>
+            {experience.map((exp, i) => (
+              <View key={i} style={styles.entryContainer}>
                 <View style={styles.entryHeader}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.entryTitle}>{exp.position || 'Position'}</Text>
-                    <Text style={styles.entrySubtitle}>{exp.company || 'Company'}</Text>
-                  </View>
-                  <Text style={styles.entryDate}>
-                    {exp.startDate || 'Start'} - {exp.current ? 'Present' : exp.endDate || 'End'}
-                  </Text>
+                  <Text style={styles.entryTitle}>{exp.position}</Text>
+                  <Text style={styles.entryDate}>{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</Text>
                 </View>
-                {exp.location && (
-                  <Text style={styles.entryLocation}>{exp.location}</Text>
-                )}
-                {exp.description && (
-                  <View>
-                    {parseDescription(exp.description).map((item, idx) => (
-                      <BulletItem key={idx}>{item}</BulletItem>
-                    ))}
-                  </View>
-                )}
+                <Text style={styles.entrySubtitle}>{exp.company}</Text>
+                {exp.description && parseDescription(exp.description).map((item, idx) => (
+                  <BulletItem key={idx} template={template}>{item}</BulletItem>
+                ))}
               </View>
             ))}
           </View>
         )}
 
-        {/* Education */}
         {education.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Education</Text>
-            {education.map((edu, index) => (
-              <View key={index} style={styles.entryContainer}>
+            {education.map((edu, i) => (
+              <View key={i} style={styles.entryContainer}>
                 <View style={styles.entryHeader}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.entryTitle}>
-                      {edu.degree || 'Degree'} {edu.field && `in ${edu.field}`}
-                    </Text>
-                    <Text style={styles.entrySubtitle}>{edu.institution || 'Institution'}</Text>
-                  </View>
-                  <Text style={styles.entryDate}>
-                    {edu.startDate || 'Start'} - {edu.current ? 'Present' : edu.endDate || 'End'}
-                  </Text>
+                  <Text style={styles.entryTitle}>{edu.degree}</Text>
+                  <Text style={styles.entryDate}>{edu.startDate} - {edu.endDate}</Text>
                 </View>
-                {edu.location && (
-                  <Text style={styles.entryLocation}>{edu.location}</Text>
-                )}
-                {edu.gpa && (
-                  <Text style={styles.entryDescription}>GPA: {edu.gpa}</Text>
-                )}
-                {edu.achievements && (
-                  <View>
-                    {parseDescription(edu.achievements).map((item, idx) => (
-                      <BulletItem key={idx}>{item}</BulletItem>
-                    ))}
-                  </View>
-                )}
+                <Text style={styles.entrySubtitle}>{edu.institution}</Text>
               </View>
             ))}
           </View>
         )}
 
-        {/* Skills */}
         {skills.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Skills</Text>
-            <View style={styles.twoColumnContainer}>
-              {skills.map((skillGroup, index) => (
-                <View key={index} style={styles.skillCategory}>
-                  {skillGroup.category && (
-                    <Text style={styles.skillCategoryTitle}>{skillGroup.category}</Text>
-                  )}
-                  <View style={styles.skillsRow}>
-                    {(skillGroup.items || []).map((skill, idx) => (
-                      <Text key={idx} style={styles.skillTag}>
-                        {skill}
-                      </Text>
-                    ))}
-                  </View>
-                </View>
-              ))}
+            <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
+              {skills.map((group) => (group.items || []).map((skill, i) => (
+                <Text key={i} style={styles.skillTag}>{skill}</Text>
+              )))}
             </View>
-          </View>
-        )}
-
-        {/* Projects */}
-        {projects.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Projects</Text>
-            {projects.map((project, index) => (
-              <View key={index} style={styles.entryContainer}>
-                <Text style={styles.projectTitle}>{project.name || 'Project Name'}</Text>
-                {project.technologies && (
-                  <Text style={styles.projectTech}>
-                    Technologies: {project.technologies}
-                  </Text>
-                )}
-                {project.url && (
-                  <Link src={project.url} style={styles.projectLink}>
-                    {project.url}
-                  </Link>
-                )}
-                {project.description && (
-                  <View>
-                    {parseDescription(project.description).map((item, idx) => (
-                      <BulletItem key={idx}>{item}</BulletItem>
-                    ))}
-                  </View>
-                )}
-              </View>
-            ))}
-          </View>
-        )}
-
-        {/* Certifications */}
-        {certifications.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Certifications</Text>
-            {certifications.map((cert, index) => (
-              <View key={index} style={styles.entryContainer}>
-                <View style={styles.entryHeader}>
-                  <Text style={styles.entryTitle}>{cert.name || 'Certification'}</Text>
-                  {cert.date && <Text style={styles.entryDate}>{cert.date}</Text>}
-                </View>
-                {cert.issuer && (
-                  <Text style={styles.entrySubtitle}>{cert.issuer}</Text>
-                )}
-                {cert.credentialId && (
-                  <Text style={styles.entryDescription}>
-                    Credential ID: {cert.credentialId}
-                  </Text>
-                )}
-              </View>
-            ))}
           </View>
         )}
       </Page>
@@ -437,4 +189,4 @@ const ResumePDF = ({ data }) => {
   )
 }
 
-export default ResumePDF
+export default ResumePDF;

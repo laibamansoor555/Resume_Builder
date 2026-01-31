@@ -28,7 +28,6 @@ import {
   Download,
   FileText,
 } from 'lucide-react'
-import { resumeService } from '@/utils/supabaseClient'
 import { pdf } from '@react-pdf/renderer'
 import ResumePDF from './ResumePDF'
 
@@ -72,7 +71,8 @@ const ResumeForm = ({ onDataChange, initialData }) => {
     defaultValues: initialData || defaultValues,
     mode: 'onChange',
   })
-
+// ResumeForm.jsx ke top par
+const [selectedTemplate, setSelectedTemplate] = useState("modern");
   // Field arrays for dynamic sections
   const {
     fields: experienceFields,
@@ -109,9 +109,10 @@ const ResumeForm = ({ onDataChange, initialData }) => {
 
   useEffect(() => {
     if (onDataChange) {
-      onDataChange(formData)
-    }
-  }, [formData, onDataChange])
+    // Template ko bhi bhejein taake Preview component update ho
+    onDataChange({ ...formData, template: selectedTemplate })
+  }
+}, [formData, selectedTemplate, onDataChange])
 
   // Calculate progress
   const calculateProgress = useCallback(() => {
@@ -150,12 +151,14 @@ const ResumeForm = ({ onDataChange, initialData }) => {
       setTimeout(() => setSaveMessage(''), 3000)
     }
   }
+  
 
   // Download PDF
   const handleDownloadPDF = async () => {
     try {
-      const blob = await pdf(<ResumePDF data={formData} />).toBlob()
-      const url = URL.createObjectURL(blob)
+      const blob = await pdf(<ResumePDF data={formData} template={selectedTemplate} />).toBlob()
+    const url = URL.createObjectURL(blob)
+    
       const link = document.createElement('a')
       link.href = url
       link.download = `${formData.personalInfo?.firstName || 'resume'}_${formData.personalInfo?.lastName || ''}_resume.pdf`
@@ -249,6 +252,30 @@ const ResumeForm = ({ onDataChange, initialData }) => {
             </Button>
           </div>
         </div>
+        {/* Template Selection UI */}
+<div className="mb-6">
+  <label className="block text-sm font-bold text-gray-700 mb-2">Choose Template</label>
+  <div className="flex gap-4">
+    <button 
+      onClick={() => setSelectedTemplate("modern")}
+      className={`px-4 py-2 rounded-lg border-2 ${selectedTemplate === 'modern' ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}
+    >
+      Modern (Blue)
+    </button>
+    <button 
+      onClick={() => setSelectedTemplate("classic")}
+      className={`px-4 py-2 rounded-lg border-2 ${selectedTemplate === 'classic' ? 'border-black bg-gray-50' : 'border-gray-200'}`}
+    >
+      Classic (Black)
+    </button>
+    <button 
+      onClick={() => setSelectedTemplate("minimal")}
+      className={`px-4 py-2 rounded-lg border-2 ${selectedTemplate === 'minimal' ? 'border-green-500 bg-green-50' : 'border-gray-200'}`}
+    >
+      Minimal (Green)
+    </button>
+  </div>
+</div>
 
         {saveMessage && (
           <p className={`text-sm mb-2 ${saveMessage.includes('Error') ? 'text-destructive' : 'text-green-600'}`}>
